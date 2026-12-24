@@ -1,0 +1,27 @@
+services:
+  website:
+    image: nginx:latest
+    container_name: company-website
+    ports:
+      - "8080:80"
+    networks:
+      - comapany
+
+  database:
+    image: mysql:8.4
+    container_name: company-database
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: companydb
+    volumes:
+      - company-data:/var/lib/mysql
+    networks:
+      - comapany
+
+networks:
+  comapany:
+    external: true
+
+volumes:
+  company-data:
+    external: true
